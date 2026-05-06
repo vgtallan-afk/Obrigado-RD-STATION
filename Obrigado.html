@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Desinche a Barriga em 7 Dias</title>
+
+  <!-- Facebook Pixel -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1622165765746975');
+    fbq('track', 'PageView');
+    fbq('track', 'Lead');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1622165765746975&ev=PageView&noscript=1"/>
+  </noscript>
+  <!-- End Facebook Pixel -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:     #B160D7;
+      --green-dim: #8e44b0;
+      --bg:        #08080f;
+      --card:      #0d0d1a;
+      --border:    rgba(177,96,215,.18);
+      --text:      #f0eaf5;
+      --muted:     rgba(240,234,245,.55);
+      --teal:      #037A96;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ── background mesh ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% -10%, rgba(3,122,150,.18) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 80% 80%,  rgba(177,96,215,.12) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── grid lines ── */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(3,122,150,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(3,122,150,.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── wrapper ── */
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 20px 64px;
+      gap: 0;
+    }
+
+    /* ── badge ── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,229,160,.1);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 6px 16px;
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--green);
+      margin-bottom: 36px;
+      animation: fadeDown .6s ease both;
+    }
+    .badge-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: pulse 1.8s ease infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: .5; transform: scale(1.4); }
+    }
+
+    /* ── card ── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 56px 48px 52px;
+      max-width: 560px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 0 80px rgba(0,229,160,.05), 0 24px 64px rgba(0,0,0,.5);
+      animation: fadeUp .7s .1s ease both;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      width: 60%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--teal), var(--green), transparent);
+    }
+
+    /* ── check icon ── */
+    .icon-wrap {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: rgba(0,229,160,.1);
+      border: 1px solid rgba(0,229,160,.3);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 28px;
+      animation: popIn .5s .3s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    .icon-wrap svg { width: 32px; height: 32px; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(.5); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    /* ── heading ── */
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 6vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      color: #fff;
+      margin-bottom: 16px;
+      animation: fadeUp .6s .4s ease both;
+    }
+    h1 span { color: var(--teal); }
+
+    /* ── subtitle ── */
+    .subtitle {
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--muted);
+      margin-bottom: 40px;
+      animation: fadeUp .6s .5s ease both;
+    }
+    .subtitle strong { color: var(--text); font-weight: 500; }
+
+    /* ── divider ── */
+    .divider {
+      width: 40px; height: 2px;
+      background: var(--green);
+      border-radius: 2px;
+      margin: 0 auto 40px;
+      animation: fadeUp .6s .55s ease both;
+    }
+
+    /* ── CTA button ── */
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--green) 100%);
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 18px 40px;
+      border-radius: 14px;
+      width: 100%;
+      transition: transform .2s, box-shadow .2s, background .2s;
+      box-shadow: 0 8px 32px rgba(177,96,215,.3);
+      animation: fadeUp .6s .65s ease both;
+    }
+    .cta:hover {
+      background: linear-gradient(135deg, #0499bd 0%, #c870e8 100%);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 48px rgba(177,96,215,.4);
+    }
+    .cta:active { transform: translateY(0); }
+    .cta svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* ── footnote ── */
+    .footnote {
+      margin-top: 20px;
+      font-size: .78rem;
+      color: rgba(232,245,240,.3);
+      animation: fadeUp .6s .75s ease both;
+    }
+
+    /* ── brand strip ── */
+    .brand {
+      margin-top: 48px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Syne', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: rgba(232,245,240,.2);
+      animation: fadeUp .6s .85s ease both;
+    }
+    .brand-line { width: 28px; height: 1px; background: currentColor; }
+
+    /* ── keyframes ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── responsive ── */
+    @media (max-width: 480px) {
+      .card { padding: 40px 28px 36px; border-radius: 20px; }
+      .cta  { padding: 16px 28px; font-size: .92rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <div class="badge">
+    <span class="badge-dot"></span>
+    Desinche a Barriga em 7 Dias
+  </div>
+
+  <div class="card">
+
+    <div class="icon-wrap">
+      <!-- checkmark -->
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="16" cy="16" r="15" stroke="#037A96" stroke-width="1.5"/>
+        <path d="M9 16.5l4.5 4.5 9-9" stroke="#B160D7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <h1>Cadastro<br><span>confirmado!</span></h1>
+
+    <div class="divider"></div>
+
+    <p class="subtitle">
+      Seu acesso está pronto.<br>
+      <strong>Clique no botão abaixo</strong> para baixar o protocolo agora mesmo.
+    </p>
+
+    <a
+      class="cta"
+      href="https://drive.google.com/file/d/11wqdM-aJdAEsMv9Jsp87j7jmeODYltBB/view?usp=sharing"
+      target="_blank"
+      rel="noopener"
+    >
+      <!-- download icon -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 3v12M7 11l5 5 5-5"/><path d="M5 19h14"/>
+      </svg>
+      Acessar o Protocolo
+    </a>
+
+    <p class="footnote">Acesso gratuito · Sem necessidade de cadastro adicional</p>
+
+  </div>
+
+  <div class="brand">
+    <span class="brand-line"></span>
+    Protocolo Oficial
+    <span class="brand-line"></span>
+  </div>
+
+</div>
+</body>
+</html>
